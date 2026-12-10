@@ -45,6 +45,7 @@ T = {
   lead="Sanitär, Rohrtechnik und Leckortung vom Meisterbetrieb. Schnell, sauber, zum Festpreis – rund um die Uhr in Ihrer Region.",
   cta1="Jetzt Notdienst rufen", cta2="Leistungen ansehen", badge="Notdienst",
   trust=[("clock","Schnelle Anfahrt in 30–60 Min."),("euro","Transparente Festpreise"),("shield","Meisterbetrieb mit Garantie"),("star","Über 1.000 zufriedene Kunden")],
+  eyebrow=dict(s="Was wir tun",w="Ihre Vorteile",p="Ablauf",a="Wo wir sind",ab="Der Betrieb",t="Bewertungen",f="Gut zu wissen",c="Kontakt"),
   s_h='Unsere <span>Leistungen</span>', s_sub="Vom tropfenden Wasserhahn bis zur kompletten Badsanierung – ein Ansprechpartner für alles rund um Wasser und Rohr.",
   services=[
    ("sanitaer","tap","Sanitärinstallation","Montage und Austausch von Armaturen, WCs, Duschen und Waschbecken. Komplette Badsanierung aus einer Hand – sauber und termingerecht."),
@@ -85,6 +86,7 @@ T = {
   lead="Plumbing, pipe technology and leak detection from a certified master craftsman business. Fast, clean, fixed prices – around the clock in your region.",
   cta1="Call emergency service", cta2="View services", badge="Emergency",
   trust=[("clock","On site in 30–60 min."),("euro","Transparent fixed prices"),("shield","Certified master business with warranty"),("star","Over 1,000 happy customers")],
+  eyebrow=dict(s="What we do",w="Your benefits",p="Process",a="Where we are",ab="The company",t="Reviews",f="Good to know",c="Contact"),
   s_h='Our <span>Services</span>', s_sub="From a dripping tap to a full bathroom renovation – one partner for everything water and pipes.",
   services=[
    ("sanitaer","tap","Plumbing Installation","Fitting and replacing taps, toilets, showers and basins. Complete bathroom renovations from a single source – clean and on schedule."),
@@ -168,7 +170,7 @@ def page(t):
 </div></nav></div></header>
 
 <section class="hero" id="top">
-<div class="hero-bg"></div>
+<div class="hero-bg"></div><div class="hero-water"></div>
 <div class="container">
 <div class="badge247"><span class="big">24/7</span><span class="small">{t["badge"]}</span></div>
 <h1>{t["h1"]}</h1>
@@ -179,22 +181,22 @@ def page(t):
 <div class="trust"><div class="container">{trust}</div></div>
 
 <section id="leistungen"><div class="container">
-<h2>{t["s_h"]}</h2><p class="sub">{t["s_sub"]}</p>
+<p class="eyebrow">{t["eyebrow"]["s"]}</p><h2>{t["s_h"]}</h2><p class="sub">{t["s_sub"]}</p>
 <div class="services-grid">{services}</div>
 </div></section>
 
 <section class="why" id="warum"><div class="container">
-<h2>{t["w_h"]}</h2><p class="sub">{t["w_sub"]}</p>
+<p class="eyebrow">{t["eyebrow"]["w"]}</p><h2>{t["w_h"]}</h2><p class="sub">{t["w_sub"]}</p>
 <div class="why-grid">{why}</div>
 </div></section>
 
 <section id="ablauf"><div class="container">
-<h2>{t["p_h"]}</h2><p class="sub">{t["p_sub"]}</p>
+<p class="eyebrow">{t["eyebrow"]["p"]}</p><h2>{t["p_h"]}</h2><p class="sub">{t["p_sub"]}</p>
 <div class="steps">{steps}</div>
 </div></section>
 
 <section class="area" id="gebiet"><div class="container">
-<h2>{t["a_h"]}</h2><p class="sub">{t["a_sub"]}</p>
+<p class="eyebrow">{t["eyebrow"]["a"]}</p><h2>{t["a_h"]}</h2><p class="sub">{t["a_sub"]}</p>
 <div class="area-grid">
 <div><ul class="states">{states}</ul><p class="sub" style="margin-top:1.2rem">{t["area_note"]}</p></div>
 <div class="map">{MAP.format(maplabel=t["maplabel"])}</div>
@@ -207,22 +209,22 @@ def page(t):
 
 <section class="about" id="ueber"><div class="container"><div class="about-grid">
 <img src="{t["css"]}img/wartung.jpg" alt="ROHRWERK Team" loading="lazy">
-<div><h2>{t["ab_h"]}</h2><p>{t["ab_p1"]}</p><p style="margin-top:.8rem">{t["ab_p2"]}</p>
+<div><p class="eyebrow">{t["eyebrow"]["ab"]}</p><h2>{t["ab_h"]}</h2><p>{t["ab_p1"]}</p><p style="margin-top:.8rem">{t["ab_p2"]}</p>
 <ul>{"".join(f"<li>{html.escape(x)}</li>" for x in t["ab_list"])}</ul></div>
 </div></div></section>
 
 <section class="why"><div class="container">
-<h2>{t["t_h"]}</h2>
+<p class="eyebrow">{t["eyebrow"]["t"]}</p><h2>{t["t_h"]}</h2>
 <div class="quotes">{quotes}</div>
 </div></section>
 
 <section id="faq"><div class="container">
-<h2>{t["f_h"]}</h2>
+<p class="eyebrow">{t["eyebrow"]["f"]}</p><h2>{t["f_h"]}</h2>
 <div style="max-width:820px">{faq}</div>
 </div></section>
 
 <section class="contact" id="kontakt"><div class="container">
-<h2>{t["c_h"]}</h2><p class="sub">{t["c_sub"]}</p>
+<p class="eyebrow">{t["eyebrow"]["c"]}</p><h2>{t["c_h"]}</h2><p class="sub">{t["c_sub"]}</p>
 <div class="contact-grid">
 <div class="contact-info">
 <div><div class="ico">{ICONS["phone"]}</div><div><strong>{t["c_phone"]}</strong><a href="{CO["phone_href"]}">{CO["phone"]}</a></div></div>
@@ -249,12 +251,12 @@ def page(t):
 <div><h4>{t["ft_legal"]}</h4><ul>{legal}</ul></div>
 </div>
 <div class="copy"><span>© 2026 {CO["name"]} · {t["copy"]}</span><span>{legal_inline}</span></div>
-</div></footer>
+</div><div class="foot-wave"></div></footer>
 <div class="float-stack"><a class="float-wa" href="{CO["wa_href"]}{t["wa_msg"]}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICONS["wa"]}</a><a class="float-call" href="{CO["phone_href"]}" aria-label="{t["nav_cta"]}">{ICONS["phone"]}</a></div>
 <script>
 document.getElementById('burger').onclick=()=>document.getElementById('menu').classList.toggle('open');
 document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>document.getElementById('menu').classList.remove('open'));
-const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}}),{{threshold:.15}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}}),{{threshold:.05,rootMargin:'0px 0px -5% 0px'}});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.getElementById('form').addEventListener('submit',e=>{{const f=e.target;if(f.action.includes('YOUR_FORM_ID')){{e.preventDefault();f.reset();document.getElementById('ok').hidden=false;}}}});
 </script>
