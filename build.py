@@ -118,7 +118,7 @@ T = {
 }
 
 # Company data – placeholders from the business card; replace with real data
-CO = dict(name="ROHRWERK", phone="0176 123 45 67", phone_href="tel:+4917612345 67".replace(" ",""), wa="+49 160 7758082", wa_href="https://wa.me/491607758082?text=", email="info@rohrwerk.de", street="Musterstraße 12", city="12345 Musterstadt")
+CO = dict(name="ROHRWERK", phone="+49 160 7758082", phone_href="tel:+491607758082", wa="+49 160 7758082", wa_href="https://wa.me/491607758082?text=", email="info@rohrwerk.de", street="Musterstraße 12", city="12345 Musterstadt")
 
 def page(t):
     nav = "".join(f'<li><a href="{h}">{html.escape(l)}</a></li>' for h,l in t["nav"])
